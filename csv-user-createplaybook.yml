@@ -1,0 +1,25 @@
+---
+################# -> This was written by A Ramchander -<####################
+- name: Create users from csv file
+  hosts: all
+  become: true
+  tasks:
+    - name: Reading csv file
+      read_csv: 
+        path: username.csv
+      delegate_to: localhost
+      register: user_list
+    - name: Display user list data
+      debug:
+        msg: "{{ user_list.list }}"
+    - name: Print user dictionaries  
+      debug:
+        msg: "{{ item.Username }}"
+      loop: "{{ user_list.list }}"
+    - name: Create users from CSV file
+      user:
+        name: "{{ item.Username }}"
+        comment: "{{ item.LastName }} {{ item.FirstName }}"
+        uid: "{{ item.Identifier }}"
+        state: present
+      loop: "{{ user_list.list }}"
