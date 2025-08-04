@@ -1,5 +1,9 @@
 ---
-################# -> This was written by A Ramchander -<####################
+################# -> This play is used for Linux users creation using csv file <-##################
+################## ->  which requester attach it to ticket in ticketing tol <-################
+##################################################################################################
+################################### Play Author: A Ramchander ##############################
+
 - name: Create users from csv file
   hosts: all
   become: true
@@ -9,6 +13,7 @@
         path: username.csv
       delegate_to: localhost
       register: user_list
+  ###############################-> ..............<-#######################
     - name: Display user list data
       debug:
         msg: "{{ user_list.list }}"
@@ -23,3 +28,4 @@
         uid: "{{ item.Identifier }}"
         state: present
       loop: "{{ user_list.list }}"
+  ###########################->.................<-######################
